@@ -1,1 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AG Cube Blast — Ramzan Special Event</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Cinzel for a Royal Festive Look -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        royal: ['Cinzel', 'serif'],
+                    },
+                    keyframes: {
+                        sway: {
+                            '0%, 100%': { transform: 'rotate(-4deg)' },
+                            '50%': { transform: 'rotate(4deg)' },
+                        },
+                        twinkle: {
+                            '0%, 100%': { opacity: '0.25', transform: 'scale(0.8)' },
+                            '50%': { opacity: '1', transform: 'scale(1.2)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-5px)' },
+                        },
+                        shimmer: {
+                            '0%': { transform: 'translateX(-120%)' },
+                            '100%': { transform: 'translateX(220%)' },
+                        }
+                    },
+                    animation: {
+                        sway: 'sway 4s ease-in-out infinite',
+                        'sway-slow': 'sway 5.5s ease-in-out infinite',
+                        twinkle: 'twinkle 2.8s ease-in-out infinite',
+                        float: 'float 3.8s ease-in-out infinite',
+                        shimmer: 'shimmer 2.8s ease-in-out infinite',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-950 min-h-screen flex items-center justify-center p-4 font-sans antialiased select-none">
 
+    <!-- Background Replay Button (visible only after closing the popup to test again) -->
+    <button id="reopenBtn" onclick="openPopup()" class="hidden px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-300 to-amber-500 hover:from-amber-200 hover:to-amber-400 text-slate-950 font-bold text-sm shadow-lg shadow-amber-500/20 transition-transform active:scale-95 cursor-pointer">
+        🌙 Open AG Cube Blast Popup
+    </button>
+
+    <!-- Game Start Popup Overlay -->
+    <div id="gamePopupOverlay" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/85 backdrop-blur-md p-3">
+        
+        <!-- Outer Aesthetic Gold Rim Wrapper (Compact Game Popup Size) -->
+        <div class="relative w-full max-w-[368px] p-[1.5px] rounded-[22px] bg-gradient-to-b from-amber-300/90 via-amber-500/40 to-emerald-400/50 shadow-[0_0_50px_rgba(245,158,11,0.22),0_20px_50px_rgba(0,0,0,0.85)]">
+
+            <!-- Floating Close (X) Button -->
+            <button onclick="closePopup()" aria-label="Close popup" class="absolute -top-3 -right-3 z-30 w-8 h-8 rounded-full bg-slate-900/95 hover:bg-rose-600 border border-amber-300/70 text-amber-100 hover:text-white flex items-center justify-center shadow-[0_4px_14px_rgba(0,0,0,0.6)] transition-all hover:scale-110 active:scale-90 cursor-pointer">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+
+            <!-- Inner Aesthetic Card -->
+            <div class="relative rounded-[20.5px] bg-gradient-to-b from-[#071e22] via-[#082428] to-[#040d14] overflow-hidden px-4 py-4 text-center ring-1 ring-inset ring-white/10">
+
+                <!-- Subtle Luxury Geometric Star Lattice -->
+                <div class="absolute inset-0 opacity-[0.07] pointer-events-none" style="background-image: url('data:image/svg+xml,%3Csvg width=%2244%22 height=%2244%22 viewBox=%220 0 60 60%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cg fill=%22none%22 stroke=%22%23fde68a%22 stroke-width=%221%22%3E%3Cpath d=%22M30 0l30 30-30 30L0 30z%22/%3E%3Ccircle cx=%2230%22 cy=%2230%22 r=%2210%22/%3E%3C/g%3E%3C/svg%3E');"></div>
+
+                <!-- Ambient Aurora Glows -->
+                <div class="absolute -top-14 left-1/2 -translate-x-1/2 w-56 h-28 bg-amber-400/20 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-16 left-1/2 -translate-x-1/2 w-52 h-24 bg-emerald-400/15 rounded-full blur-3xl pointer-events-none"></div>
+
+                <!-- Twinkling Micro Stars -->
+                <span class="absolute top-12 left-10 w-1 h-1 rounded-full bg-amber-200 animate-twinkle pointer-events-none"></span>
+                <span class="absolute top-16 right-12 w-1.5 h-1.5 rounded-full bg-amber-300/80 animate-twinkle [animation-delay:1s] pointer-events-none"></span>
+                <span class="absolute top-24 left-6 w-1 h-1 rounded-full bg-emerald-200/80 animate-twinkle [animation-delay:0.5s] pointer-events-none"></span>
+
+                <!-- Hanging Aesthetic Lantern (Top Left) -->
+                <div class="absolute top-0 left-3.5 origin-top animate-sway pointer-events-none">
+                    <svg class="w-5 h-auto drop-shadow-[0_0_10px_rgba(251,191,36,0.75)]" viewBox="0 0 64 115" fill="none">
+                        <line x1="32" y1="0" x2="32" y2="26" stroke="#FDE68A" stroke-width="2.5"/>
+                        <path d="M22 26H42L48 60L32 84L16 60L22 26Z" fill="url(#lanternGradL)" stroke="#FEF08A" stroke-width="2"/>
+                        <path d="M27 34H37L40 58L32 70L24 58L27 34Z" fill="#FEF9C3" opacity="0.9"/>
+                        <circle cx="32" cy="92" r="3.5" fill="#FBBF24"/>
+                        <defs>
+                            <linearGradient id="lanternGradL" x1="32" y1="26" x2="32" y2="84" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#F59E0B"/>
+                                <stop offset="1" stop-color="#92400E"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+
+                <!-- Glowing Crescent Moon & Star (Top Right) -->
+                <div class="absolute top-2.5 right-3.5 animate-float pointer-events-none">
+                    <svg class="w-8 h-8 drop-shadow-[0_0_12px_rgba(251,191,36,0.75)]" viewBox="0 0 100 100" fill="none">
+                        <path d="M68 18C52 18 39 31 39 47C39 63 52 76 68 76C73 76 78 74.5 82 72C75 81 64 87 51 87C30 87 13 70 13 49C13 28 30 11 51 11C57.5 11 63.5 12.6 68.8 15.5C68.5 16.3 68.2 17.1 68 18Z" fill="url(#moonGrad)"/>
+                        <path class="animate-twinkle" d="M74 28L76 34L82 36L76 38L74 44L72 38L66 36L72 34L74 28Z" fill="#FEF9C3"/>
+                        <defs>
+                            <linearGradient id="moonGrad" x1="15" y1="15" x2="80" y2="85" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#FEF08A"/>
+                                <stop offset="1" stop-color="#D97706"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+
+                <!-- Popup Content -->
+                <div class="relative z-10 flex flex-col items-center">
+
+                    <!-- Game Branding Pill: AG CUBE BLAST -->
+                    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.06] border border-amber-300/30 shadow-inner backdrop-blur-md">
+                        <!-- Stylized Mini 3D Cube Icon -->
+                        <svg class="w-3.5 h-3.5 shrink-0 drop-shadow-[0_0_6px_rgba(52,211,153,0.7)]" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 2L21 7V17L12 22L3 17V7L12 2Z" fill="#10B981" fill-opacity="0.2" stroke="#FCD34D" stroke-width="1.8" stroke-linejoin="round"/>
+                            <path d="M12 22V12M12 12L21 7M12 12L3 7" stroke="#FCD34D" stroke-width="1.6" stroke-linejoin="round"/>
+                        </svg>
+                        <span class="text-[11px] font-extrabold tracking-[0.18em] uppercase bg-gradient-to-r from-amber-200 via-white to-emerald-200 bg-clip-text text-transparent">
+                            AG CUBE BLAST
+                        </span>
+                    </div>
+
+                    <!-- Festive Subtitle Divider -->
+                    <div class="mt-2.5 flex items-center gap-2 text-[9px] font-semibold tracking-[0.22em] uppercase text-amber-300/85">
+                        <span class="w-6 h-[1px] bg-gradient-to-r from-transparent to-amber-400/60"></span>
+                        <span>Limited Time Festival</span>
+                        <span class="w-6 h-[1px] bg-gradient-to-l from-transparent to-amber-400/60"></span>
+                    </div>
+
+                    <!-- Main Royal Event Title -->
+                    <h1 class="mt-1 font-royal text-[21px] sm:text-2xl font-black tracking-wide bg-gradient-to-b from-amber-100 via-amber-300 to-amber-500 bg-clip-text text-transparent drop-shadow-[0_2px_10px_rgba(245,158,11,0.3)] leading-tight">
+                        RAMZAN SPECIAL EVENT
+                    </h1>
+
+                    <!-- Clean Tagline -->
+                    <p class="mt-1 text-[11px] text-emerald-100/75 font-medium">
+                        Blast cubes, climb the leaderboard &amp; win festive rewards!
+                    </p>
+
+                    <!-- Aesthetic Glassmorphic Top 10 Rewards Panel -->
+                    <div class="mt-3 w-full rounded-2xl bg-white/[0.04] backdrop-blur-md border border-amber-300/25 p-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+                        <div class="flex items-center justify-center gap-1.5">
+                            <span class="text-base drop-shadow-[0_0_8px_rgba(251,191,36,0.6)]">🏆</span>
+                            <h2 class="text-xs sm:text-[13px] font-extrabold tracking-wide text-white">
+                                TOP <span class="text-amber-300">10 WINNERS</span> GET REWARDS
+                            </h2>
+                        </div>
+
+                        <!-- Single-Row Sleek Reward Cards -->
+                        <div class="mt-2 grid grid-cols-3 gap-1.5 text-[10px]">
+                            <div class="py-1.5 px-1 rounded-xl bg-gradient-to-b from-amber-400/20 to-amber-500/5 border border-amber-300/35">
+                                <div class="font-extrabold text-amber-200">🥇 #1</div>
+                                <div class="text-[9px] font-medium text-amber-100/75">Grand Prize</div>
+                            </div>
+                            <div class="py-1.5 px-1 rounded-xl bg-gradient-to-b from-slate-200/15 to-slate-400/5 border border-slate-200/25">
+                                <div class="font-extrabold text-slate-100">🥈 #2–3</div>
+                                <div class="text-[9px] font-medium text-slate-300/75">Mega Bonus</div>
+                            </div>
+                            <div class="py-1.5 px-1 rounded-xl bg-gradient-to-b from-emerald-400/15 to-teal-500/5 border border-emerald-300/25">
+                                <div class="font-extrabold text-emerald-200">🏅 #4–10</div>
+                                <div class="text-[9px] font-medium text-emerald-100/75">Gift Pack</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Shimmering Royal CTA Button -->
+                    <button id="joinBtn" onclick="joinEvent()" class="group relative mt-3 w-full py-2.5 rounded-xl overflow-hidden bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 hover:brightness-105 text-slate-950 font-extrabold text-xs sm:text-[13px] tracking-wider uppercase shadow-[0_6px_20px_rgba(251,191,36,0.38)] transition-all active:scale-[0.97] cursor-pointer">
+                        <!-- Animated Light Sheen -->
+                        <span class="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/55 to-transparent skew-x-[-25deg] animate-shimmer"></span>
+                        <span id="joinBtnText" class="relative z-10">PLAY &amp; JOIN EVENT ✨</span>
+                    </button>
+
+                    <!-- Subtle Footer Note -->
+                    <p id="statusMsg" class="mt-2 text-[10px] text-emerald-200/60">
+                        Rewards auto-credited to Top 10 players at event end.
+                    </p>
+                </div>
+
+                <!-- Delicate Bottom Gold Accent -->
+                <div class="absolute bottom-0 left-10 right-10 h-[2px] bg-gradient-to-r from-transparent via-amber-400/70 to-transparent"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const overlay = document.getElementById('gamePopupOverlay');
+        const reopenBtn = document.getElementById('reopenBtn');
+        const joinBtn = document.getElementById('joinBtn');
+        const joinBtnText = document.getElementById('joinBtnText');
+        const statusMsg = document.getElementById('statusMsg');
+
+        // Close the game popup
+        function closePopup() {
+            overlay.classList.add('hidden');
+            reopenBtn.classList.remove('hidden');
+        }
+
+        // Reopen popup for testing
+        function openPopup() {
+            overlay.classList.remove('hidden');
+            reopenBtn.classList.add('hidden');
+        }
+
+        // Handle Join Event click smoothly without alert()
+        function joinEvent() {
+            joinBtnText.textContent = 'EVENT JOINED! GOOD LUCK 🌙';
+            joinBtn.classList.remove('from-amber-300', 'via-yellow-400', 'to-amber-500');
+            joinBtn.classList.add('from-emerald-300', 'via-teal-400', 'to-emerald-500');
+            statusMsg.textContent = 'You are entered in AG Cube Blast! Finish in Top 10 to win.';
+            statusMsg.classList.remove('text-emerald-200/60');
+            statusMsg.classList.add('text-amber-300', 'font-semibold');
+        }
+    </script>
+</body>
+</html>
