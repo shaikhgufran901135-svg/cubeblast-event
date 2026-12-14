@@ -1,287 +1,116 @@
+<div class="image-viewer">
+  <input
+    type="url"
+    id="imageUrl"
+    placeholder="https://kommodo.ai/i/ZhoMB2mLbVIyIidxqZnA"
+  >
+
+  <button onclick="openGameImage()">
+    OPEN IMAGE
+  </button>
+</div>
+
+<div id="imagePopup" class="image-popup">
+  <button class="close-btn" onclick="closeGameImage()">✕</button>
+  <img id="gameImage" src="" alt="Game Image">
+</div>
+
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@500;700;800;900&display=swap');
-
-@keyframes moonFloat {
-  0%,100% { transform:translateY(0); }
-  50% { transform:translateY(-8px); }
-}
-@keyframes lanternSwing {
-  0%,100% { transform:rotate(-5deg); }
-  50% { transform:rotate(5deg); }
-}
-@keyframes twinkle {
-  0%,100% { opacity:.25; transform:scale(.7); }
-  50% { opacity:1; transform:scale(1.4); }
-}
-@keyframes shine {
-  from { transform:translateX(-150%) skewX(-25deg); }
-  to { transform:translateX(300%) skewX(-25deg); }
-}
-@keyframes glow {
-  0%,100% { box-shadow:0 0 10px #d6a83d; }
-  50% { box-shadow:0 0 25px #ffd76a; }
+.image-viewer {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  background: #101b25;
+  border-radius: 12px;
 }
 
-.rd-card {
-  position:relative;
-  overflow:hidden;
-  isolation:isolate;
-  box-sizing:border-box;
-  width:100%;
-  padding:24px 15px 17px;
-  border:1px solid #c9a44c;
-  border-radius:20px;
-  text-align:center;
-  color:white;
-  font-family:Inter,sans-serif;
-  background:
-    radial-gradient(ellipse at 50% 20%,#17634b 0%,transparent 55%),
-    linear-gradient(145deg,#063c30,#031c1c 60%,#020c13);
-  box-shadow:inset 0 0 35px #d5a43720,0 10px 35px #0008;
+.image-viewer input {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #d6ae42;
+  border-radius: 8px;
+  background: #07111b;
+  color: white;
 }
-.rd-card:before {
-  content:"";
-  position:absolute;
-  inset:7px;
-  border:1px solid #d6b45b55;
-  border-radius:15px;
-  pointer-events:none;
+
+.image-viewer button {
+  background: linear-gradient(135deg,#fcd34d,#d97706);
+  color: #111;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 8px;
+  font-weight: 900;
 }
-.rd-pattern {
-  position:absolute;
-  inset:0;
-  opacity:.09;
-  background-image:
-  repeating-linear-gradient(45deg,transparent 0 18px,#e9c46a 19px,transparent 20px);
-  mask-image:linear-gradient(to bottom,black,transparent);
+
+.image-popup {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  background: rgba(0,0,0,.95);
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
 }
-.rd-moon {
-  position:absolute;
-  top:16px;
-  right:18px;
-  font-size:39px;
-  color:#ffdb76;
-  filter:drop-shadow(0 0 12px #ffca45);
-  animation:moonFloat 3s infinite;
+
+.image-popup.show {
+  display: flex;
 }
-.rd-lantern {
-  position:absolute;
-  top:0;
-  left:22px;
-  font-size:30px;
-  transform-origin:top center;
-  animation:lanternSwing 3s infinite;
-  filter:drop-shadow(0 0 10px #ffbf45);
+
+.image-popup img {
+  max-width: 100%;
+  max-height: 85vh;
+  object-fit: contain;
+  border-radius: 12px;
 }
-.rd-star {
-  position:absolute;
-  color:#ffe7a0;
-  animation:twinkle 2s infinite;
-}
-.rd-content {
-  position:relative;
-  z-index:2;
-}
-.rd-brand {
-  display:inline-block;
-  padding:7px 18px;
-  border:1px solid #e8c76a;
-  border-radius:30px;
-  background:#ffffff0c;
-  color:#ffe5a0;
-  font-size:12px;
-  font-weight:900;
-  letter-spacing:2px;
-  box-shadow:0 0 16px #f4c65b20;
-}
-.rd-sub {
-  margin-top:20px;
-  color:#e9c46a;
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:3px;
-}
-.rd-title {
-  margin:8px 0 5px;
-  font-family:Fredoka,Inter,sans-serif;
-  font-size:clamp(23px,6vw,34px);
-  font-weight:900;
-  line-height:1.15;
-  letter-spacing:1px;
-  background:linear-gradient(180deg,#fff6c8,#ffda70 48%,#c58a22);
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
-  filter:drop-shadow(0 3px 8px #e5a52b55);
-}
-.rd-tagline {
-  margin:8px auto 17px;
-  max-width:290px;
-  color:#c7e8d8;
-  font-size:11px;
-  line-height:1.6;
-}
-.rd-divider {
-  width:70%;
-  height:1px;
-  margin:14px auto;
-  background:linear-gradient(90deg,transparent,#e9c46a,transparent);
-}
-.rd-panel {
-  padding:13px 9px;
-  border:1px solid #d8b45c66;
-  border-radius:15px;
-  background:linear-gradient(145deg,#ffffff12,#ffffff04);
-  box-shadow:inset 0 0 15px #e8bc4c0c;
-}
-.rd-panel-head {
-  font-size:13px;
-  font-weight:900;
-  letter-spacing:.5px;
-}
-.rd-gold { color:#ffda72; }
-.rd-grid {
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:7px;
-  margin-top:12px;
-}
-.rd-tier {
-  padding:12px 3px;
-  border-radius:11px;
-}
-.rd-tier b {
-  display:block;
-  font-size:12px;
-  margin-bottom:5px;
-}
-.rd-tier small {
-  font-size:9px;
-  color:#fff;
-  opacity:.8;
-}
-.rd-first {
-  border:1px solid #f7d36e;
-  background:linear-gradient(160deg,#ad771c66,#f3c75a15);
-}
-.rd-second {
-  border:1px solid #dbe4ed88;
-  background:linear-gradient(160deg,#cbd5e155,#64748b20);
-}
-.rd-third {
-  border:1px solid #52d6a288;
-  background:linear-gradient(160deg,#10b98144,#064e3b55);
-}
-.rd-cta {
-  position:relative;
-  overflow:hidden;
-  width:100%;
-  margin-top:15px;
-  padding:14px 10px;
-  border:1px solid #fff0ae;
-  border-radius:12px;
-  background:linear-gradient(90deg,#e5a82c,#ffe28a,#d99a1c);
-  color:#172317;
-  font-size:12px;
-  font-weight:900;
-  letter-spacing:1px;
-  cursor:pointer;
-  animation:glow 2.5s infinite;
-}
-.rd-cta:after {
-  content:"";
-  position:absolute;
-  inset:0;
-  width:35%;
-  background:linear-gradient(90deg,transparent,#ffffff99,transparent);
-  animation:shine 2.5s infinite;
-  pointer-events:none;
-}
-.rd-cta.joined {
-  background:linear-gradient(90deg,#34d399,#a7f3d0);
-}
-.rd-footer {
-  margin:12px 0 0;
-  font-size:10px;
-  color:#a7d8bd;
-  line-height:1.5;
-}
-.rd-bottom {
-  position:absolute;
-  bottom:0;
-  left:15%;
-  right:15%;
-  height:2px;
-  background:linear-gradient(90deg,transparent,#fbd46b,transparent);
+
+.close-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: #ef4444;
+  color: white;
+  border: 0;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 20px;
 }
 </style>
 
-<div class="rd-card">
-  <div class="rd-pattern"></div>
-  <div class="rd-lantern">🏮</div>
-  <div class="rd-moon">☪</div>
-  <span class="rd-star" style="top:75px;left:20%;font-size:12px">✦</span>
-  <span class="rd-star" style="top:110px;right:18%;font-size:15px;animation-delay:1s">✧</span>
-  <span class="rd-star" style="top:180px;left:9%;animation-delay:.5s">✦</span>
+<script>
+function openGameImage() {
+  const url = document.getElementById("imageUrl").value.trim();
+  const img = document.getElementById("gameImage");
 
-  <div class="rd-content">
-    <div class="rd-brand">✧ AG CUBE BLAST ✧</div>
+  if (!url) {
+    alert("Please enter Image URL!");
+    return;
+  }
 
-    <div class="rd-sub">☪ &nbsp; SPECIAL FESTIVAL EVENT &nbsp; ☪</div>
+  try {
+    const parsed = new URL(url);
+    if (!["https:", "http:"].includes(parsed.protocol)) {
+      throw new Error("Invalid URL");
+    }
+  } catch (e) {
+    alert("Please enter a valid Image URL!");
+    return;
+  }
 
-    <h1 class="rd-title">RAMDAN<br>SPECIAL EVENT</h1>
+  img.onload = () => {
+    document.getElementById("imagePopup").classList.add("show");
+  };
 
-    <p class="rd-tagline">
-      Blast cubes, climb the leaderboard<br>
-      &amp; win exclusive festive rewards!
-    </p>
+  img.onerror = () => {
+    alert("Image load failed! Check URL.");
+  };
 
-    <div class="rd-divider"></div>
+  img.src = url;
+}
 
-    <div class="rd-panel">
-      <div class="rd-panel-head">
-        🏆 TOP <span class="rd-gold">10 WINNERS</span> GET REWARDS
-      </div>
-
-      <div class="rd-grid">
-        <div class="rd-tier rd-first">
-          <b>🥇 #1</b>
-          <small>Grand Prize</small>
-        </div>
-        <div class="rd-tier rd-second">
-          <b>🥈 #2–3</b>
-          <small>Mega Bonus</small>
-        </div>
-        <div class="rd-tier rd-third">
-          <b>🏅 #4–10</b>
-          <small>Gift Pack</small>
-        </div>
-      </div>
-    </div>
-
-    <button class="rd-cta" type="button"
-      onclick="
-      this.classList.add('joined');
-      this.textContent='✓ EVENT JOINED! GOOD LUCK';
-      const msg=document.getElementById('rdStatus');
-      if(msg) msg.textContent='You are entered! Finish in Top 10 to win.';
-      setTimeout(()=>{
-        const modal=document.getElementById('event-modal');
-        if(modal) modal.classList.remove('open');
-      },900);
-      ">
-      ▶ PLAY &amp; JOIN EVENT ✨
-    </button>
-
-    <p id="rdStatus" class="rd-footer">
-      Rewards auto-credited to Top 10 players at event end.
-    </p>
-
-    <div class="rd-divider"></div>
-    <div style="font-size:10px;color:#f5d68b;letter-spacing:2px">
-      ☪ &nbsp; RAMDAN MUBARAK &nbsp; ☪
-    </div>
-  </div>
-
-  <div class="rd-bottom"></div>
-</div>
+function closeGameImage() {
+  document.getElementById("imagePopup").classList.remove("show");
+}
+</script>
