@@ -1,116 +1,95 @@
-<div class="image-viewer">
-  <input
-    type="url"
-    id="imageUrl"
-    placeholder="https://kommodo.ai/i/ZhoMB2mLbVIyIidxqZnA"
-  >
-
-  <button onclick="openGameImage()">
-    OPEN IMAGE
-  </button>
-</div>
-
-<div id="imagePopup" class="image-popup">
-  <button class="close-btn" onclick="closeGameImage()">✕</button>
-  <img id="gameImage" src="" alt="Game Image">
-</div>
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <style>
-.image-viewer {
-  display: flex;
-  gap: 8px;
-  padding: 12px;
-  background: #101b25;
-  border-radius: 12px;
+* {
+  box-sizing: border-box;
 }
 
-.image-viewer input {
+body {
+  margin: 0;
+  padding: 15px;
+  background: transparent;
+  font-family: Arial, sans-serif;
+}
+
+.photo-card {
   width: 100%;
-  min-width: 0;
-  padding: 12px;
-  border: 1px solid #d6ae42;
-  border-radius: 8px;
-  background: #07111b;
-  color: white;
+  max-width: 500px;
+  margin: auto;
+  padding: 7px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #00f5ff, #7b2cff, #ff00c8);
+  box-shadow: 0 0 18px #00d9ff88;
 }
 
-.image-viewer button {
-  background: linear-gradient(135deg,#fcd34d,#d97706);
-  color: #111;
-  border: none;
-  padding: 10px 15px;
-  border-radius: 8px;
-  font-weight: 900;
+.photo-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 13px;
+  cursor: pointer;
 }
 
-.image-popup {
+/* Full Screen Image */
+.viewer {
   display: none;
   position: fixed;
   inset: 0;
-  z-index: 999999;
-  background: rgba(0,0,0,.95);
+  z-index: 9999;
+  background: #000e;
   justify-content: center;
   align-items: center;
-  padding: 20px;
+  padding: 10px;
 }
 
-.image-popup.show {
-  display: flex;
-}
-
-.image-popup img {
+.viewer img {
   max-width: 100%;
-  max-height: 85vh;
+  max-height: 95%;
   object-fit: contain;
-  border-radius: 12px;
+  border-radius: 10px;
 }
 
-.close-btn {
+.close {
   position: absolute;
-  top: 20px;
+  top: 15px;
   right: 20px;
-  background: #ef4444;
   color: white;
-  border: 0;
-  border-radius: 50%;
-  width: 40px;
-  height: 40px;
-  font-size: 20px;
+  font-size: 35px;
+  cursor: pointer;
 }
 </style>
+</head>
+
+<body>
+
+<div class="photo-card">
+  <img
+    id="mainImage"
+    src="https://user75309.na.imgto.link/public/20261214/355d8f73493cf02fcf0e9d91-110527.avif"
+    onclick="openImage()"
+    alt="AG CUBE BLAST"
+  >
+</div>
+
+<div class="viewer" id="viewer" onclick="closeImage()">
+  <span class="close">&times;</span>
+  <img id="fullImage" src="">
+</div>
 
 <script>
-function openGameImage() {
-  const url = document.getElementById("imageUrl").value.trim();
-  const img = document.getElementById("gameImage");
-
-  if (!url) {
-    alert("Please enter Image URL!");
-    return;
-  }
-
-  try {
-    const parsed = new URL(url);
-    if (!["https:", "http:"].includes(parsed.protocol)) {
-      throw new Error("Invalid URL");
-    }
-  } catch (e) {
-    alert("Please enter a valid Image URL!");
-    return;
-  }
-
-  img.onload = () => {
-    document.getElementById("imagePopup").classList.add("show");
-  };
-
-  img.onerror = () => {
-    alert("Image load failed! Check URL.");
-  };
-
-  img.src = url;
+function openImage() {
+  document.getElementById("fullImage").src =
+    document.getElementById("mainImage").src;
+  document.getElementById("viewer").style.display = "flex";
 }
 
-function closeGameImage() {
-  document.getElementById("imagePopup").classList.remove("show");
+function closeImage() {
+  document.getElementById("viewer").style.display = "none";
 }
 </script>
+
+</body>
+</html>
