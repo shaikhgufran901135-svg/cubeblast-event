@@ -1,94 +1,54 @@
 <!DOCTYPE html>
 <html>
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-* {
-  box-sizing: border-box;
-}
-
 body {
   margin: 0;
-  padding: 15px;
+  padding: 10px;
   background: transparent;
-  font-family: Arial, sans-serif;
 }
 
-.photo-card {
+.video-card {
   width: 100%;
   max-width: 500px;
   margin: auto;
-  padding: 7px;
-  border-radius: 18px;
-  background: linear-gradient(135deg, #00f5ff, #7b2cff, #ff00c8);
-  box-shadow: 0 0 18px #00d9ff88;
+  padding: 5px;
+  border-radius: 16px;
+  background: linear-gradient(135deg,#00f5ff,#7b2cff,#ff00c8);
+  box-shadow: 0 0 15px #00d9ff88;
 }
 
-.photo-card img {
+video {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 13px;
-  cursor: pointer;
-}
-
-/* Full Screen Image */
-.viewer {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  background: #000e;
-  justify-content: center;
-  align-items: center;
-  padding: 10px;
-}
-
-.viewer img {
-  max-width: 100%;
-  max-height: 95%;
-  object-fit: contain;
-  border-radius: 10px;
-}
-
-.close {
-  position: absolute;
-  top: 15px;
-  right: 20px;
-  color: white;
-  font-size: 35px;
-  cursor: pointer;
+  border-radius: 12px;
 }
 </style>
 </head>
-
 <body>
 
-<div class="photo-card">
-  <img
-    id="mainImage"
-    src="https://user75309.na.imgto.link/public/20261214/355d8f73493cf02fcf0e9d91-110527.avif"
-    onclick="openImage()"
-    alt="AG CUBE BLAST"
-  >
-</div>
-
-<div class="viewer" id="viewer" onclick="closeImage()">
-  <span class="close">&times;</span>
-  <img id="fullImage" src="">
+<div class="video-card">
+  <video
+    id="gameVideo"
+    autoplay
+    muted
+    loop
+    playsinline
+    preload="auto">
+    <source src="https://files.catbox.moe/cbysd6.mp4" type="video/mp4">
+  </video>
 </div>
 
 <script>
-function openImage() {
-  document.getElementById("fullImage").src =
-    document.getElementById("mainImage").src;
-  document.getElementById("viewer").style.display = "flex";
-}
+const v = document.getElementById("gameVideo");
 
-function closeImage() {
-  document.getElementById("viewer").style.display = "none";
-}
+v.play().catch(() => {
+  document.addEventListener("touchstart", () => {
+    v.play().catch(() => {});
+  }, { once: true });
+});
 </script>
 
 </body>
